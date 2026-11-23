@@ -17,3 +17,7 @@
 | Before | After |
 |---|---|
 | ![Before](docs/screenshots/week3-before.png) | ![After](docs/screenshots/week3-after.png) |
+
+## Week 4 — GSAP tween
+- Added GSAP; the watch grid fades in with a `fromTo` tween when a filter is selected
+- Respects `prefers-reduced-motion` in JavaScript
