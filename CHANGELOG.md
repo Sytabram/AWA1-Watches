@@ -21,3 +21,7 @@
 ## Week 4 — GSAP tween
 - Added GSAP; the watch grid fades in with a `fromTo` tween when a filter is selected
 - Respects `prefers-reduced-motion` in JavaScript
+
+## Week 5 — GSAP timeline
+- Replaced the grid tween with a timeline: result count first, then cards one by one (`stagger`)
+- Previous timeline is killed on rapid filter clicks
