@@ -9,17 +9,18 @@ const types = computed(() => ['Toutes', ...new Set(watches.value.map(w => w.type
 const filtered = computed(() =>
     filter.value === 'Toutes' ? watches.value : watches.value.filter(w => w.type === filter.value)
 );
-const grid = ref(null);
+const grid = ref(null), count = ref(null);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let tl;
 
 async function selectFilter(type) {
   filter.value = type;
   await nextTick();
   if (reducedMotion.matches) return;
-  gsap.fromTo(grid.value,
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }
-  );
+  tl?.kill();
+  tl = gsap.timeline()
+      .fromTo(count.value, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' })
+      .fromTo(grid.value.children, { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.05 }, '-=.2');
 }
 onMounted(async () => {
   try {
@@ -49,7 +50,7 @@ onMounted(async () => {
 
   <main id="collection">
     <h2 class="section-title">Notre collection</h2>
-    <p class="muted">{{ filtered.length }} montres Swiss Made</p><div class="filters">
+    <p ref="count" class="muted">{{ filtered.length }} montres Swiss Made</p><div class="filters">
     <button v-for="t in types" :key="t" :class="{ active: t === filter }"
             :aria-pressed="t === filter" @click="selectFilter(t)">{{ t }}</button>
   </div>
