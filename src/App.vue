@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, ref } from 'vue';
 import { gsap } from 'gsap';
 import WatchIcon from './components/WatchIcon.vue';
+import WatchModal from './components/WatchModal.vue';
 const watches = ref([]), loading = ref(true), error = ref('');
 const featured = computed(() => watches.value.find(w => w.vedette));
 const filter = ref('Toutes');
@@ -10,6 +11,7 @@ const filtered = computed(() =>
     filter.value === 'Toutes' ? watches.value : watches.value.filter(w => w.type === filter.value)
 );
 const grid = ref(null), count = ref(null);
+const selected = ref(null);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let tl;
 
@@ -22,6 +24,7 @@ async function selectFilter(type) {
       .fromTo(count.value, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' })
       .fromTo(grid.value.children, { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.05 }, '-=.2');
 }
+
 onMounted(async () => {
   try {
     const response = await fetch('/api/watches');
@@ -50,15 +53,17 @@ onMounted(async () => {
 
   <main id="collection">
     <h2 class="section-title">Notre collection</h2>
-    <p ref="count" class="muted">{{ filtered.length }} montres Swiss Made</p><div class="filters">
-    <button v-for="t in types" :key="t" :class="{ active: t === filter }"
-            :aria-pressed="t === filter" @click="selectFilter(t)">{{ t }}</button>
-  </div>
+    <p ref="count" class="muted">{{ filtered.length }} montres Swiss Made</p>
+    <div class="filters">
+      <button v-for="t in types" :key="t" :class="{ active: t === filter }"
+              :aria-pressed="t === filter" @click="selectFilter(t)">{{ t }}</button>
+    </div>
 
     <p v-if="loading">Chargement…</p>
     <p v-if="error" role="alert">{{ error }}</p>
     <section ref="grid" class="grid">
-      <article v-for="w in filtered" :key="w.id" class="card" tabindex="0">
+      <article v-for="w in filtered" :key="w.id" class="card" tabindex="0" role="button"
+               @click="selected = w" @keydown.enter="selected = w">
         <img :src="w.image" :alt="w.nom">
         <div class="card-body">
           <p class="type">{{ w.type }}</p>
@@ -69,6 +74,8 @@ onMounted(async () => {
       </article>
     </section>
   </main>
+
+  <WatchModal v-if="selected" :item="selected" @close="selected = null" />
 
   <footer class="footer">AWA Watches · Projet AWA1 — CPNV</footer>
 </template>
