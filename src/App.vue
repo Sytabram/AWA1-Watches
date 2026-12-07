@@ -1,8 +1,10 @@
 <script setup>
-import { computed, nextTick, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { gsap } from 'gsap';
 import WatchIcon from './components/WatchIcon.vue';
 import WatchModal from './components/WatchModal.vue';
+
+
 const watches = ref([]), loading = ref(true), error = ref('');
 const featured = computed(() => watches.value.find(w => w.vedette));
 const filter = ref('Toutes');
@@ -14,6 +16,8 @@ const grid = ref(null), count = ref(null);
 const selected = ref(null);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let tl;
+const spotlight = ref(null);
+let observer;
 
 async function selectFilter(type) {
   filter.value = type;
@@ -26,6 +30,13 @@ async function selectFilter(type) {
 }
 
 onMounted(async () => {
+  observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('visible');
+    observer.unobserve(entry.target);
+  }, { threshold: .45 });
+  observer.observe(spotlight.value);
+
   try {
     const response = await fetch('/api/watches');
     if (!response.ok) throw new Error('API indisponible');
