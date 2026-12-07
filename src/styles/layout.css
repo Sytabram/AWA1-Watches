@@ -60,6 +60,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 72px 6vw; }
 }
 
 .spotlight {
+    .spotlight:focus-within .reveal { opacity: 1; transform: none; } /* never hide focused content */
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;

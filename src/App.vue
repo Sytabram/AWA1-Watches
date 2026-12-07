@@ -93,6 +93,7 @@ onMounted(async () => {
       <h2>Jacob & Co</h2>
       <p class="lead">Astronomia</p>
       <p class="muted">Quand l'horlogerie devient un système solaire.</p>
+      <a class="btn" href="https://www.jacobandco.com" target="_blank" rel="noopener">Découvrir la marque</a>
     </div>
   </section>
 
