@@ -25,3 +25,9 @@
 ## Week 5 — GSAP timeline
 - Replaced the grid tween with a timeline: result count first, then cards one by one (`stagger`)
 - Previous timeline is killed on rapid filter clicks
+
+## Week 6 — Scroll animation
+- Added a "L'exception horlogère" spotlight section (Jacob & Co Astronomia).
+- Revealed on scroll with IntersectionObserver (threshold 0.45, plays once via unobserve).
+- Image rises and scales in, text slides in 0.3 s later (CSS transitions).
+- Content hidden only under prefers-reduced-motion: no-preference.

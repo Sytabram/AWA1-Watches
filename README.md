@@ -15,3 +15,4 @@ Node.js LTS and npm.
 ## Credits
 - Watch icon (`WatchIcon.vue`): original SVG drawn for this project.
 - Watch photos and data: Tissot official website, used for educational purposes only.
+- Jacob & Co Astronomia image: official product photo © Jacob & Co, used for educational purposes only.
