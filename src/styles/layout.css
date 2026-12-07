@@ -58,3 +58,18 @@ main { max-width: 1280px; margin: 0 auto; padding: 72px 6vw; }
     .watch-svg { width: 70vw; }
     .modal-content { grid-template-columns: 1fr; }
 }
+
+.spotlight {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+}
+.spotlight img { width: 100%; mix-blend-mode: multiply; } /* hides the white background */
+
+@media (max-width: 700px) {
+    .spotlight { grid-template-columns: 1fr; }
+}

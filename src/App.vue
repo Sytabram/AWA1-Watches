@@ -75,6 +75,16 @@ onMounted(async () => {
     </section>
   </main>
 
+  <section ref="spotlight" class="spotlight">
+    <img class="reveal" src="/images/jacob-astronomia.jpg" alt="Montre Jacob & Co Astronomia, vue de biais">
+    <div class="reveal">
+      <p class="eyebrow">L'exception horlogère</p>
+      <h2>Jacob & Co</h2>
+      <p class="lead">Astronomia</p>
+      <p class="muted">Quand l'horlogerie devient un système solaire.</p>
+    </div>
+  </section>
+
   <WatchModal v-if="selected" :item="selected" @close="selected = null" />
 
   <footer class="footer">AWA Watches · Projet AWA1 — CPNV</footer>
