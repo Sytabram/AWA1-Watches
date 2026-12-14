@@ -30,15 +30,23 @@ async function selectFilter(type) {
       .fromTo(grid.value.children, { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.05 }, '-=.2');
 }
 
-onMounted(async () => {
+const spotlightVisible = ref(false);
+
+onMounted(() => {
+  // Reveal the spotlight once 45% of it is visible, then stop watching
   observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
-    entry.target.classList.add('visible');
-    observer.unobserve(entry.target);
+    spotlightVisible.value = true;
+    observer.disconnect();
   }, { threshold: .45 });
   observer.observe(spotlight.value);
 
   loadWatches();
+});
+
+onUnmounted(() => {
+  observer.disconnect();
+  tl?.kill(); // no orphan GSAP timeline left running
 });
 
 async function loadWatches() {
@@ -102,7 +110,7 @@ async function loadWatches() {
     </section>
   </main>
 
-  <section ref="spotlight" class="spotlight">
+  <section ref="spotlight" class="spotlight" :class="{ visible: spotlightVisible }">
     <img class="reveal" src="/images/jacob-astronomia.jpg" alt="Montre Jacob & Co Astronomia, vue de biais">
     <div class="reveal">
       <p class="eyebrow">L'exception horlogère</p>
