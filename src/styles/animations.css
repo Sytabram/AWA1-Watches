@@ -35,10 +35,11 @@ h1 { animation: fade-up .8s ease-out; }
     .spotlight img.reveal { transform: translateY(80px) scale(.9); }
     .spotlight div.reveal { transform: translateX(60px); transition-delay: .3s; }
     .spotlight.visible .reveal { opacity: 1; transform: none; }
+    .spotlight:focus-within .reveal { opacity: 1; transform: none; } /* never hide focused content */
 }
 
 /* Loader: a small dial whose hand keeps turning */
-.loader { position: relative; width: 48px; height: 48px; border: 2px solid #B08D57; border-radius: 50%; }
+.loader { position: relative; width: 48px; height: 48px; border: 2px solid var(--gold); border-radius: 50%; }
 .loader::after {
     content: '';
     position: absolute;
@@ -47,7 +48,7 @@ h1 { animation: fade-up .8s ease-out; }
     width: 2px;
     height: 40%;
     margin-left: -1px;
-    background: #1F2A44;
+    background: var(--navy);
     transform-origin: bottom;
     animation: tick 1.2s linear infinite;
 }

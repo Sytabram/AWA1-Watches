@@ -36,7 +36,9 @@ main { max-width: 1280px; margin: 0 auto; padding: 72px 6vw; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px; margin-top: 32px; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; cursor: pointer; }
-.card img { width: 100%; height: 240px; object-fit: contain; background: var(--panel); padding: 16px; }
+.card img,
+.card .img-fallback { width: 100%; height: 240px; object-fit: contain; background: var(--panel); padding: 16px; }
+.img-fallback { display: grid; place-items: center; color: var(--gold); font-style: italic; }
 .card-body { padding: 20px 22px; }
 .card-body p { margin: 4px 0; }
 .card h3 { font-size: 1.4rem; margin: 6px 0; }
@@ -62,7 +64,6 @@ main { max-width: 1280px; margin: 0 auto; padding: 72px 6vw; }
 }
 
 .spotlight {
-    .spotlight:focus-within .reveal { opacity: 1; transform: none; } /* never hide focused content */
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
