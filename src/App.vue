@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { gsap } from 'gsap';
 import WatchIcon from './components/WatchIcon.vue';
 import WatchModal from './components/WatchModal.vue';
+import WatchCard from './components/WatchCard.vue';
 
 
 const watches = ref([]), loading = ref(true), error = ref('');
@@ -73,16 +74,7 @@ onMounted(async () => {
     <p v-if="loading">Chargement…</p>
     <p v-if="error" role="alert">{{ error }}</p>
     <section ref="grid" class="grid">
-      <article v-for="w in filtered" :key="w.id" class="card" tabindex="0" role="button"
-               @click="selected = w" @keydown.enter="selected = w">
-        <img :src="w.image" :alt="w.nom">
-        <div class="card-body">
-          <p class="type">{{ w.type }}</p>
-          <h3>{{ w.nom }}</h3>
-          <p class="muted">{{ w.diametre_mm }} mm · {{ w.mouvement }}</p>
-          <p class="price">CHF {{ w.prix_chf }}.–</p>
-        </div>
-      </article>
+      <WatchCard v-for="w in filtered" :key="w.id" :item="w" @open="selected = w" />
     </section>
   </main>
 
