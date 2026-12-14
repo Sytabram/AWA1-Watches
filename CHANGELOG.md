@@ -31,3 +31,12 @@
 - Revealed on scroll with IntersectionObserver (threshold 0.45, plays once via unobserve).
 - Image rises and scales in, text slides in 0.3 s later (CSS transitions).
 - Content hidden only under prefers-reduced-motion: no-preference.
+
+## Week 7 — Architecture and integration
+- Extracted the watch card into a `WatchCard` component (emits `open`).
+- Explicit loading, empty and error states with a retry button.
+- Watch-dial loader and friendlier state messages.
+- Image fallback when a watch picture fails to load.
+- Spotlight reveal now driven by Vue state; observer and GSAP timeline cleaned up on unmount.
+- Keyboard: Space opens a card; fixed the spotlight focus-within rule.
+- Added a test sheet with a degraded-mode audit (`docs/TESTS.md`) and a `<noscript>` message.
