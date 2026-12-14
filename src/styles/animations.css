@@ -36,3 +36,23 @@ h1 { animation: fade-up .8s ease-out; }
     .spotlight div.reveal { transform: translateX(60px); transition-delay: .3s; }
     .spotlight.visible .reveal { opacity: 1; transform: none; }
 }
+
+/* Loader: a small dial whose hand keeps turning */
+.loader { position: relative; width: 48px; height: 48px; border: 2px solid #B08D57; border-radius: 50%; }
+.loader::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    width: 2px;
+    height: 40%;
+    margin-left: -1px;
+    background: #1F2A44;
+    transform-origin: bottom;
+    animation: tick 1.2s linear infinite;
+}
+@keyframes tick { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .loader::after { animation: none; } /* the text alone says it's loading */
+}

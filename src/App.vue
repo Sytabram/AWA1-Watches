@@ -84,12 +84,19 @@ async function loadWatches() {
       </div>
     </template>
 
-    <p v-if="loading" class="state" role="status">Chargement des montres…</p>
+    <div v-if="loading" class="state" role="status">
+      <span class="loader" aria-hidden="true"></span>
+      <p>Nous préparons la collection…</p>
+    </div>
     <div v-else-if="error" class="state" role="alert">
-      <p>{{ error }}</p>
+      <p class="state-title">La collection est momentanément indisponible</p>
+      <p class="muted">Nos montres reviennent dans un instant. ({{ error }})</p>
       <button class="btn" @click="loadWatches">Réessayer</button>
     </div>
-    <p v-else-if="!filtered.length" class="state">Aucune montre à afficher pour le moment.</p>
+    <div v-else-if="!filtered.length" class="state">
+      <p class="state-title">Aucune montre pour le moment</p>
+      <p class="muted">Notre sélection se renouvelle bientôt, revenez nous voir.</p>
+    </div>
     <section v-else ref="grid" class="grid">
       <WatchCard v-for="w in filtered" :key="w.id" :item="w" @open="selected = w" />
     </section>
