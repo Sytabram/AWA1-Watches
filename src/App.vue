@@ -23,7 +23,7 @@ let observer;
 async function selectFilter(type) {
   filter.value = type;
   await nextTick();
-  if (reducedMotion.matches) return;
+  if (reducedMotion.matches || !grid.value) return;
   tl?.kill();
   tl = gsap.timeline()
       .fromTo(count.value, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' })
@@ -38,13 +38,24 @@ onMounted(async () => {
   }, { threshold: .45 });
   observer.observe(spotlight.value);
 
+  loadWatches();
+});
+
+async function loadWatches() {
+  loading.value = true;
+  error.value = '';
   try {
     const response = await fetch('/api/watches');
-    if (!response.ok) throw new Error('API indisponible');
+    if (!response.ok) throw new Error(`Erreur serveur (${response.status})`);
     watches.value = await response.json();
-  } catch (e) { error.value = e.message; }
-  finally { loading.value = false; }
-});
+  } catch (e) {
+    // fetch throws a TypeError when the server can't be reached at all
+    error.value = e instanceof TypeError ? 'Serveur injoignable' : e.message;
+  } finally {
+    loading.value = false;
+  }
+}
+
 </script>
 
 <template>
@@ -65,15 +76,21 @@ onMounted(async () => {
 
   <main id="collection">
     <h2 class="section-title">Notre collection</h2>
-    <p ref="count" class="muted">{{ filtered.length }} montres Swiss Made</p>
-    <div class="filters">
-      <button v-for="t in types" :key="t" :class="{ active: t === filter }"
-              :aria-pressed="t === filter" @click="selectFilter(t)">{{ t }}</button>
-    </div>
+    <template v-if="watches.length">
+      <p ref="count" class="muted">{{ filtered.length }} montres Swiss Made</p>
+      <div class="filters">
+        <button v-for="t in types" :key="t" :class="{ active: t === filter }"
+                :aria-pressed="t === filter" @click="selectFilter(t)">{{ t }}</button>
+      </div>
+    </template>
 
-    <p v-if="loading">Chargement…</p>
-    <p v-if="error" role="alert">{{ error }}</p>
-    <section ref="grid" class="grid">
+    <p v-if="loading" class="state" role="status">Chargement des montres…</p>
+    <div v-else-if="error" class="state" role="alert">
+      <p>{{ error }}</p>
+      <button class="btn" @click="loadWatches">Réessayer</button>
+    </div>
+    <p v-else-if="!filtered.length" class="state">Aucune montre à afficher pour le moment.</p>
+    <section v-else ref="grid" class="grid">
       <WatchCard v-for="w in filtered" :key="w.id" :item="w" @open="selected = w" />
     </section>
   </main>
